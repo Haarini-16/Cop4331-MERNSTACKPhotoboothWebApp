@@ -133,7 +133,7 @@
 
 .breadcrumb {
   font-size: 12px;
-  color: #947a7e;
+  color: #6f5a5e;
   margin-bottom: 10px;
 }
 
@@ -141,7 +141,7 @@
   font-size: 28px;
   margin: 0 0 8px;
   text-align: left;
-  color: #261a1c;
+  color: #6f5a5e;
 }
 
 .admin-topbar p,
@@ -199,17 +199,17 @@
 }
 
 .stat-icon.green {
-  color: #27966a;
+  color: #1a7a52;
   background: #e7f8ef;
 }
 
 .stat-icon.red {
-  color: #dc2626;
+  color: #c01f1f;
   background: #fee2e2;
 }
 
 .stat-card span {
-  color: #8c7377;
+  color: #6f5a5e;
   font-size: 12px;
 }
 
@@ -220,7 +220,7 @@
 }
 
 .stat-card small {
-  color: #a89396;
+  color: #6f5a5e;
   font-size: 11px;
 }
 
@@ -267,7 +267,7 @@
   padding: 0 13px;
   border: 1px solid #ebdadd;
   border-radius: 8px;
-  color: #9e8286;
+  color: #6f5a5e;
 }
 
 .search-wrapper:focus-within {
@@ -322,7 +322,7 @@
 .users-table th {
   padding: 14px 20px;
   background: #fdf9fa;
-  color: #9c8185;
+  color: #6f5a5e;
   font-size: 10px;
   font-weight: 750;
   letter-spacing: 0.8px;
@@ -368,7 +368,7 @@
 }
 
 .user-cell small {
-  color: #a38a8e;
+  color: #6f5a5e;
   font-size: 11px;
   margin-top: 4px;
 }
@@ -402,7 +402,7 @@
 }
 
 .active-status {
-  color: #268b60;
+  color: #1b6e49;
   background: #eaf8f0;
 }
 
@@ -438,7 +438,7 @@
 }
 
 .enable-action {
-  color: #24845a;
+  color: #1b6e49;
   background: #e8f7ef;
 }
 
@@ -455,7 +455,7 @@
 .table-message {
   padding: 45px !important;
   text-align: center;
-  color: #9c8185 !important;
+  color: #6f5a5e !important;
 }
 
 .admin-alert {
@@ -478,7 +478,7 @@
 
 .success-alert {
   background: #eaf8f0;
-  color: #268b60;
+  color: #1b6e49;
 }
 
 .error-alert {
@@ -490,7 +490,7 @@
   display: flex;
   justify-content: space-between;
   padding: 24px 2px;
-  color: #a38a8e;
+  color: #6f5a5e;
   font-size: 11px;
 }
 
@@ -520,7 +520,7 @@
   right: 15px;
   width: auto;
   background: transparent;
-  color: #888;
+  color: #6f5a5e;
   font-size: 23px;
   padding: 0 7px;
 }
@@ -545,7 +545,7 @@
 
 .password-modal p {
   margin: 0 0 24px;
-  color: #8c7377;
+  color: #6f5a5e;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -568,7 +568,7 @@
 }
 
 .password-modal small {
-  color: #a38a8e;
+  color: #6f5a5e;
   font-size: 11px;
 }
 

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api/apiClient.js';
 import './login.css';
-import bg from '../assets/Photobooth.png';
+import bg from '../assets/photobooth-bg.png';
 
 export default function Login() {
     const API_URL = 'https://cop4331group4.com/api';
@@ -166,19 +166,20 @@ export default function Login() {
 
     return (
         <div
+            className="login-page"
             style={{
                 backgroundImage: `url(${bg})`,
                 backgroundSize: 'cover',
-		backgroundPosition: 'center top',
-		backgroundRepeat: 'no-repeat',
-		width:'100%',
+                backgroundPosition: 'center top',
+                backgroundRepeat: 'no-repeat',
+                width:'100%',
                 minHeight: '100vh',
-		boxSizing: '100vh',
+                boxSizing: '100vh',
                 display: 'flex',
                 justifyContent: 'center',
                 alignItems: 'flex-start',
-	    	paddingTop:'32vh'
-	    }}>
+                paddingTop:'32vh'
+            }}>
 
 
          <div className="container">
@@ -383,4 +384,3 @@ export default function Login() {
     </div>
     );
 }
-

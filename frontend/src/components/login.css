@@ -1,50 +1,45 @@
-* {
+body {
+	margin:0;
+}
+
+.login-page,
+.login-page * {
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
+.login-page {
     font-family: Arial, sans-serif;
-    background: #3b0000;
-    background: url("../assets/Photobooth.png");
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    background-color: #3b0000;
 }
 
-
-.container {
+.login-page .container {
     width: 340px;
-    background: #800000; 
+    background: #800000;
     color: #ffffff;
     padding: 20px 24px;
     border-radius: 10px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
 }
 
-h1 {
+.login-page h1 {
     text-align: center;
     margin-top: 0;
     margin-bottom: 16px;
     color: #ffffff;
 }
 
-.form-group {
+.login-page .form-group {
     margin-bottom: 12px;
 }
 
-label {
+.login-page label {
     display: block;
     margin-bottom: 6px;
     font-weight: bold;
     color: #ffffff;
 }
 
-
-input {
+.login-page input {
     width: 100%;
     padding: 11px;
     border: 1px solid #ccc;
@@ -54,8 +49,7 @@ input {
     color: #000000;
 }
 
-
-button {
+.login-page button {
     width: 100%;
     padding: 11px;
     border: none;
@@ -68,25 +62,29 @@ button {
     transition: background 0.2s;
 }
 
-button:hover {
+.login-page button:hover {
     background: #4a0000;
 }
 
-.primary, .success, .secondary {
+.login-page .primary,
+.login-page .success,
+.login-page .secondary {
     background: #600000;
     color: #ffffff;
 }
 
-.primary:hover, .success:hover, .secondary:hover {
+.login-page .primary:hover,
+.login-page .success:hover,
+.login-page .secondary:hover {
     background: #4a0000;
 }
 
-.text-button {
+.login-page .text-button {
     background: none;
     border: none;
     padding-top: 15px;
     font: inherit;
-    color: #ffcccc; 
+    color: #ffcccc;
     cursor: pointer;
     text-decoration: underline;
     display: block;
@@ -95,17 +93,18 @@ button:hover {
     width: 100%;
 }
 
-.text-button:hover {
+.login-page .text-button:hover {
     color: #ffffff;
+    background: none;
 }
 
-.divider {
+.login-page .divider {
     text-align: center;
     color: #ffcccc;
     margin: 20px 0;
 }
 
-.message {
+.login-page .message {
     padding: 10px;
     margin-bottom: 15px;
     border-radius: 5px;
@@ -113,24 +112,24 @@ button:hover {
     font-weight: bold;
 }
 
-.error {
+.login-page .error {
     background: #f8d7da;
     color: #721c24;
 }
 
-.message.success {
+.login-page .message.success {
     background: #d4edda;
     color: #1a5127;
 }
 
-#resetPasswordForm p {
-	text-align: center;
-	color: #ffcccc;
-	font-size: 14px;
-	margin-bottom: 20px;
-	line-height: 1.4;
+.login-page #resetPasswordForm p {
+    text-align: center;
+    color: #ffcccc;
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.4;
 }
 
-#resetPasswordForm .form-group {
-	margin-bottom:15px;
+.login-page #resetPasswordForm .form-group {
+    margin-bottom: 15px;
 }

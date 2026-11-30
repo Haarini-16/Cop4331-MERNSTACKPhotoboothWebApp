@@ -271,6 +271,7 @@ export default function AdminDashboard() {
               <span>⌕</span>
               <input
                 type="text"
+	  	aria-label="Search Users"
                 placeholder="Search username, email, or name..."
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
@@ -278,6 +279,7 @@ export default function AdminDashboard() {
             </div>
 
             <select
+	      aria-label="Filter accounts by status"
               value={filter}
               onChange={(event) => setFilter(event.target.value)}
               className="status-filter"
@@ -414,6 +416,7 @@ export default function AdminDashboard() {
           >
             <button
               className="modal-close"
+	      aria-label="Close"
               onClick={closePasswordModal}
             >
               ×

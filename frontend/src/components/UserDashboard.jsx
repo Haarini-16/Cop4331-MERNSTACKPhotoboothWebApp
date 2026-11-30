@@ -393,7 +393,7 @@ export default function UserDashboard() {
                     <div className={`studio-alert ${alertMessage.type === 'success' ? 'success-alert' : 'error-alert'}`}>
                         <span>{alertMessage.type === 'success' ? '✅' : '⚠️'}</span>
                         <span>{alertMessage.text}</span>
-                        <button onClick={() => setAlertMessage({ type: '', text: '' })}>×</button>
+                        <button aria-label = "Dismiss message" onClick={() => setAlertMessage({ type: '', text: '' })}>×</button>
                     </div>
                 )}
 
@@ -443,10 +443,10 @@ export default function UserDashboard() {
                                 </button>
 
                                 <h3 className="sub-title">Import Images ({photoLayers.length}/3 selected)</h3>
-                                <input type="file" accept="image/*" multiple onChange={processFileImport} className="file-input" />
+                                <input type="file" aria-label="import image" accept="image/*" multiple onChange={processFileImport} className="file-input" />
 
                                 <h3 className="sub-title">Upload Layout Template (2x6)</h3>
-                                <input type="file" accept="image/png" onChange={processFrameImport} className="file-input" />
+                                <input type="file" aria-label = "import images" accept="image/png" onChange={processFrameImport} className="file-input" />
 
                                 <button onClick={() => { setPhotoLayers([]); setTextLayers([]); setFrameImg(null); }} className="btn btn-dark">
                                     Reset Canvas Workspace
@@ -459,12 +459,13 @@ export default function UserDashboard() {
                                     <input
                                         type="text"
                                         placeholder="Enter custom text..."
+			 		aria-label = "Custom text"
                                         value={newText}
                                         onChange={(e) => setNewText(e.target.value)}
                                         className="file-input"
                                         style={{ marginBottom: 0, flex: 1 }}
                                     />
-                                    <input type="color" value={textColor} onChange={(e) => setTextColor(e.target.value)} style={{ width: '45px', height: '42px', cursor: 'pointer' }} />
+                                    <input type="color" aria-label="Text Color" value={textColor} onChange={(e) => setTextColor(e.target.value)} style={{ width: '45px', height: '42px', cursor: 'pointer' }} />
                                     <button onClick={handleAddText} className="btn btn-secondary" style={{ marginTop: 0 }}>Add Text</button>
                                 </div>
 
@@ -512,6 +513,7 @@ export default function UserDashboard() {
                                 <input
                                     type="text"
                                     placeholder="Search strips by ID or date..."
+				    aria-label="Search strips"
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
                                 />
@@ -519,7 +521,7 @@ export default function UserDashboard() {
                         </div>
 
                         {filteredProjects.length === 0 ? (
-                            <div style={{ padding: '60px', textAlign: 'center', color: '#9c8185' }}>
+                            <div style={{ padding: '60px', textAlign: 'center', color: '#6f5a5e' }}>
                                 <p>No finalized strips found.</p>
                             </div>
                         ) : (
@@ -532,6 +534,8 @@ export default function UserDashboard() {
                                             <div className="project-overlay">
                                                 <button
                                                     className="three-dots-btn"
+					    	    aria-label="Project options"
+					            aria-expanded={openMenuId == pId}
                                                     onClick={() => setOpenMenuId(openMenuId === pId ? null : pId)}
                                                 >
                                                     •••
