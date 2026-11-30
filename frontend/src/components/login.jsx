@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api/apiClient.js';
 import './login.css';
+import bg from '../assets/Photobooth.png';
 
 export default function Login() {
     const API_URL = 'https://cop4331group4.com/api';
@@ -11,14 +12,14 @@ export default function Login() {
 
     // Form inputs state
     const [loginData, setLoginData] = useState({ username: '', password: '' });
-    
+
     // sign up data
     const [signupData, setSignupData] = useState({ username: '', email: '', password: '' });
-    
+
     // forget data
     const [forgotData, setForgotData] = useState({ fpUsername: '', fpEmail: '' });
 
-    //reset passwors 
+    //reset passwors
     const [resetData, setResetData] = useState({code: '', password: ''});
 
     // Message alerts state
@@ -44,7 +45,7 @@ export default function Login() {
 
             localStorage.setItem("token", data.token);
             localStorage.setItem("role", data.user?.role || data.role);
-	    localStorage.setItem("userId", data.user?._id || data.user?.id);
+            localStorage.setItem("userId", data.user?._id || data.user?.id);
 
             setLoginMessage({ text: "Login successful!", success: true });
 
@@ -53,18 +54,18 @@ export default function Login() {
 
         } catch (error) {
             console.error(error);
-	    if (error.message.includes("Please verify your email")){
-		    setLoginMessage({
-			    text:"Your account is not verfied. Please check your email first.",
-		    success: false
-		    });
-	    }
-	    else{
-            	setLoginMessage({
-                	text: error.message || "Login failed. Please check your credentials.",
-                	success: false
-	            });
-	    }
+            if (error.message.includes("Please verify your email")){
+                    setLoginMessage({
+                            text:"Your account is not verfied. Please check your email first.",
+                    success: false
+                    });
+            }
+            else{
+                setLoginMessage({
+                        text: error.message || "Login failed. Please check your credentials.",
+                        success: false
+                    });
+            }
         }
     }
 
@@ -72,14 +73,14 @@ export default function Login() {
     async function handleSignup(event) {
         event.preventDefault();
         setSignupMessage({ text: '', success: false });
-	
-	if (signupData.password.length < 5){
-	setSignupMessage({
-		text:"Password must be at least 5 characters long.",
-		success:false
-		});
-		return;
-	}
+
+        if (signupData.password.length < 5){
+        setSignupMessage({
+                text:"Password must be at least 5 characters long.",
+                success:false
+                });
+                return;
+        }
 
         try {
             await api.user.signup(signupData);
@@ -117,54 +118,70 @@ export default function Login() {
 
             setForgotMessage({ text: "Password reset code sent to your email.", success: true });
 
-	    setTimeout(() => {
-		    setCurrentView('reset');
-	    }, 1500);
+            setTimeout(() => {
+                    setCurrentView('reset');
+            }, 1500);
 
         } catch (error) {
             console.error(error);
             setForgotMessage({ text: "Could not connect to the server.", success: false });
         }
     }
-	async function handleResetPassword(event) {
-		event.preventDefault();
-		setResetMessage({text: '', success: false});
+        async function handleResetPassword(event) {
+                event.preventDefault();
+                setResetMessage({text: '', success: false});
 
-		if (resetData.password.length < 5) {
-			setResetMessage({text: "Password must be at least 5 characters.", success: false});
-			return;
-		}
-		
-		try{
-			const response = await fetch(`${API_URL}/auth/reset-password`, {
-				method: "POST",
-				headers: {"Content-Type": "application/json"},
-				body: JSON.stringify({
-					code: resetData.code,
-					password: resetData.password
-				})
-			});
-			const data = await response.json();
+                if (resetData.password.length < 5) {
+                        setResetMessage({text: "Password must be at least 5 characters.", success: false});
+                        return;
+                }
 
-			if(!response.ok){
-				setResetMessage({text: data.error || "Failed to reset password.", success: false});
-				return;
-			}
-			setResetMessage({text: "Password has been reset, you can log in now!", success: true});
+                try{
+                        const response = await fetch(`${API_URL}/auth/reset-password`, {
+                                method: "POST",
+                                headers: {"Content-Type": "application/json"},
+                                body: JSON.stringify({
+                                        code: resetData.code,
+                                        password: resetData.password
+                                })
+                        });
+                        const data = await response.json();
 
-			setTimeout(() => {
-				setCurrentView('login');
-				setResetData({code: '', password: ''});
-			},2000);
-		}catch(error){
-			console.error(error);
-			setResetMessage({text: "Could not connect to the server.", success: false});
-		}
-		
-	}
+                        if(!response.ok){
+                                setResetMessage({text: data.error || "Failed to reset password.", success: false});
+                                return;
+                        }
+                        setResetMessage({text: "Password has been reset, you can log in now!", success: true});
+
+                        setTimeout(() => {
+                                setCurrentView('login');
+                                setResetData({code: '', password: ''});
+                        },2000);
+                }catch(error){
+                        console.error(error);
+                        setResetMessage({text: "Could not connect to the server.", success: false});
+                }
+
+        }
 
     return (
-        <div className="container">
+        <div
+            style={{
+                backgroundImage: `url(${bg})`,
+                backgroundSize: 'cover',
+		backgroundPosition: 'center top',
+		backgroundRepeat: 'no-repeat',
+		width:'100%',
+                minHeight: '100vh',
+		boxSizing: '100vh',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'flex-start',
+	    	paddingTop:'32vh'
+	    }}>
+
+
+         <div className="container">
             {/* LOGIN VIEW */}
             {currentView === 'login' && (
                 <div id="loginForm">
@@ -261,7 +278,7 @@ export default function Login() {
                     </button>
                 </div>
             )}
-	    {/* RESET PASSWORD VIEW (Step 2) */}
+            {/* RESET PASSWORD VIEW (Step 2) */}
             {currentView === 'reset' && (
                 <div id="resetPasswordForm">
                     <h1>Set New Password</h1>
@@ -349,7 +366,7 @@ export default function Login() {
                                 value={signupData.password}
                                 onChange={(e) => setSignupData({ ...signupData, password: e.target.value })}
                                 minLength={5}
-		    		required
+                                required
                             />
                         </div>
                         <button type="submit" className="success">Sign Up</button>
@@ -362,6 +379,8 @@ export default function Login() {
                     </button>
                 </div>
             )}
-        </div>
+         </div>
+    </div>
     );
 }
+

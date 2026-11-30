@@ -6,7 +6,7 @@ body {
     margin: 0;
     font-family: Arial, sans-serif;
     background: #3b0000;
-    background: url("/Photobooth.png");
+    background: url("../assets/Photobooth.png");
     background-repeat: no-repeat;
     background-size: 100% 100%;
     min-height: 100vh;
@@ -17,10 +17,10 @@ body {
 
 
 .container {
-    width: 380px;
+    width: 340px;
     background: #800000; 
     color: #ffffff;
-    padding: 30px;
+    padding: 20px 24px;
     border-radius: 10px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
 }
@@ -28,12 +28,12 @@ body {
 h1 {
     text-align: center;
     margin-top: 0;
-    margin-bottom: 25px;
+    margin-bottom: 16px;
     color: #ffffff;
 }
 
 .form-group {
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
 label {
