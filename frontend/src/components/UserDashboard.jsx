@@ -339,229 +339,223 @@ export default function UserDashboard() {
         (p._id || '').toLowerCase().includes(searchTerm.toLowerCase())
     );
 
-    return (
-        <div className="studio-layout">
-            {/* Sidebar Navigation */}
-            <aside className="studio-sidebar">
-                <div className="studio-brand">
-                    <div className="brand-icon">📸</div>
-                    <span>PhotoBoothStudio</span>
-                </div>
+	return (
+    <div className="studio-layout">
+        {/* Sidebar Navigation */}
+        <aside className="studio-sidebar">
+            <div className="studio-brand">
+                <span>PhotoBoothStudio</span>
+            </div>
 
-                <div className="sidebar-section-label">Workspace</div>
-                
-                <button 
-                    className={`sidebar-link ${activeTab === 'studio' ? 'active' : ''}`}
-                    onClick={() => setActiveTab('studio')}
-                >
-                    <span>🎨</span> Studio Workspace
-                </button>
-                <button 
-                    className={`sidebar-link ${activeTab === 'projects' ? 'active' : ''}`}
-                    onClick={() => setActiveTab('projects')}
-                >
-                    <span>🖼️</span> My Photostrips ({projects.length})
-                </button>
+            <div className="sidebar-section-label">Workspace</div>
 
-                <div className="sidebar-bottom">
-                    <div className="studio-profile">
-                        <div className="profile-avatar">U</div>
-                        <div>
-                            <strong>My Studio</strong>
-                            <small>Active User</small>
-                        </div>
-                    </div>
-                    <button onClick={handleLogout} className="logout-button">
-                        Sign Out
-                    </button>
-                </div>
-            </aside>
+            <button
+                className={`sidebar-link ${activeTab === 'studio' ? 'active' : ''}`}
+                onClick={() => setActiveTab('studio')}
+            >
+                Studio Workspace
+            </button>
+            <button
+                className={`sidebar-link ${activeTab === 'projects' ? 'active' : ''}`}
+                onClick={() => setActiveTab('projects')}
+            >
+                My Photostrips ({projects.length})
+            </button>
 
-            {/* Main Content Area */}
-            <main className="studio-main">
-                {/* Topbar Header */}
-                <header className="studio-topbar">
+            <div className="sidebar-bottom">
+                <div className="studio-profile">
+                    <div className="profile-avatar">U</div>
                     <div>
-                        <div className="breadcrumb">Workspace / {activeTab.toUpperCase()}</div>
-                        <h1>{activeTab === 'studio' ? 'Photobooth Studio' : 'Photostrip Gallery'}</h1>
-                        <p>Design, customize, and manage your custom 2x6 photobooth strips.</p>
+                        <strong>My Studio</strong>
+                        <small>Active User</small>
                     </div>
-                </header>
+                </div>
+                <button onClick={handleLogout} className="logout-button">
+                    Sign Out
+                </button>
+            </div>
+        </aside>
 
-                {/* Alerts Banner */}
-                {alertMessage.text && (
-                    <div className={`studio-alert ${alertMessage.type === 'success' ? 'success-alert' : 'error-alert'}`}>
-                        <span>{alertMessage.type === 'success' ? '✅' : '⚠️'}</span>
-                        <span>{alertMessage.text}</span>
-                        <button aria-label = "Dismiss message" onClick={() => setAlertMessage({ type: '', text: '' })}>×</button>
-                    </div>
-                )}
+        {/* Main Content Area */}
+        <main className="studio-main">
+            {/* Topbar Header */}
+            <header className="studio-topbar">
+                <div>
+                    <div className="breadcrumb">Workspace / {activeTab.toUpperCase()}</div>
+                    <h1>{activeTab === 'studio' ? 'Photobooth Studio' : 'Photostrip Gallery'}</h1>
+                    <p>Design, customize, and manage your custom 2x6 photobooth strips.</p>
+                </div>
+            </header>
 
-                {/* TAB 1: STUDIO WORKSPACE */}
-                {activeTab === 'studio' && (
-                    <>
-                        {/* Stats Overview */}
-                        <div className="studio-stats">
-                            <div className="stat-card">
-                                <div className="stat-icon purple">📷</div>
-                                <div>
-                                    <span>Photos Added</span>
-                                    <h2>{photoLayers.length}/3</h2>
-                                    <small>Current strip slots</small>
-                                </div>
-                            </div>
-                            <div className="stat-card">
-                                <div className="stat-icon green">✍️</div>
-                                <div>
-                                    <span>Text Layers</span>
-                                    <h2>{textLayers.length}</h2>
-                                    <small>Custom captions</small>
-                                </div>
-                            </div>
-                            <div className="stat-card">
-                                <div className="stat-icon red">🖼️</div>
-                                <div>
-                                    <span>Template</span>
-                                    <h2>{frameImg ? 'Loaded' : 'Default'}</h2>
-                                    <small>2x6 Layout frame</small>
-                                </div>
-                            </div>
-                        </div>
+            {/* Alerts Banner */}
+            {alertMessage.text && (
+                <div className={`studio-alert ${alertMessage.type === 'success' ? 'success-alert' : 'error-alert'}`}>
+                    <span>{alertMessage.text}</span>
+                    <button aria-label="Dismiss message" onClick={() => setAlertMessage({ type: '', text: '' })}>×</button>
+                </div>
+            )}
 
-                        {/* Workspace Grid */}
-                        <div className="workspace-grid">
-                            <div className="studio-panel" style={{ padding: '25px' }}>
-                                <h3 className="section-title">Camera & Inputs</h3>
-                                <div style={{ display: 'flex', gap: '10px', marginBottom: '15px' }}>
-                                    <button onClick={startLiveCamera} className="btn btn-primary" style={{ marginTop: 0 }}>Turn on Camera</button>
-                                    {isCameraActive && <button onClick={stopCamera} className="btn btn-danger" style={{ marginTop: 0 }}>Turn off Camera</button>}
-                                </div>
-
-                                <video ref={videoRef} autoPlay playsInline className="video-preview" />
-                                <button onClick={captureCameraFrame} className="btn btn-primary" style={{ width: '100%' }}>
-                                    Capture Snap ({photoLayers.length}/3)
-                                </button>
-
-                                <h3 className="sub-title">Import Images ({photoLayers.length}/3 selected)</h3>
-                                <input type="file" aria-label="import image" accept="image/*" multiple onChange={processFileImport} className="file-input" />
-
-                                <h3 className="sub-title">Upload Layout Template (2x6)</h3>
-                                <input type="file" aria-label = "import images" accept="image/png" onChange={processFrameImport} className="file-input" />
-
-                                <button onClick={() => { setPhotoLayers([]); setTextLayers([]); setFrameImg(null); }} className="btn btn-dark">
-                                    Reset Canvas Workspace
-                                </button>
-                            </div>
-
-                            <div className="studio-panel" style={{ padding: '25px' }}>
-                                <h3 className="section-title">Strip Editor (2x6 Inches)</h3>
-                                <div style={{ display: 'flex', gap: '10px', marginBottom: '15px' }}>
-                                    <input
-                                        type="text"
-                                        placeholder="Enter custom text..."
-			 		aria-label = "Custom text"
-                                        value={newText}
-                                        onChange={(e) => setNewText(e.target.value)}
-                                        className="file-input"
-                                        style={{ marginBottom: 0, flex: 1 }}
-                                    />
-                                    <input type="color" aria-label="Text Color" value={textColor} onChange={(e) => setTextColor(e.target.value)} style={{ width: '45px', height: '42px', cursor: 'pointer' }} />
-                                    <button onClick={handleAddText} className="btn btn-secondary" style={{ marginTop: 0 }}>Add Text</button>
-                                </div>
-
-                                <div className="canvas-wrapper vertical-strip-wrapper">
-                                    <canvas
-                                        ref={canvasRef}
-                                        width={CANVAS_WIDTH}
-                                        height={CANVAS_HEIGHT}
-                                        className="strip-canvas vertical-strip"
-                                        style={{ cursor: draggingItem ? 'grabbing' : 'grab' }}
-                                        onMouseDown={handleCanvasMouseDown}
-                                        onMouseMove={handleCanvasMouseMove}
-                                        onMouseUp={handleCanvasMouseUp}
-                                        onMouseLeave={handleCanvasMouseUp}
-                                    />
-                                </div>
-
-                                <button
-                                    onClick={handleFinalizeStrip}
-                                    disabled={photoLayers.length < 3 || isFinalizing}
-                                    className="btn btn-success"
-                                    style={{ marginTop: '20px', width: '100%' }}
-                                >
-                                    {isFinalizing ? 'Finalizing & Saving...' : 'Finalize Strip & Save'}
-                                </button>
-                            </div>
-                        </div>
-                    </>
-                )}
-
-                {/* TAB 2: MY PHOTOSTRIPS GALLERY */}
-                {activeTab === 'projects' && (
-                    <div className="studio-panel">
-                        <div className="panel-heading">
+            {/* TAB 1: STUDIO WORKSPACE */}
+            {activeTab === 'studio' && (
+                <>
+                    {/* Stats Overview */}
+                    <div className="studio-stats">
+                        <div className="stat-card">
                             <div>
-                                <h2>Finalized Photostrips</h2>
-                                <p>Manage, download, email, or delete your saved booth strips.</p>
+                                <span>Photos Added</span>
+                                <h2>{photoLayers.length}/3</h2>
+                                <small>Current strip slots</small>
                             </div>
-                            <div className="strip-count">{projects.length} Strips</div>
+                        </div>
+                        <div className="stat-card">
+                            <div>
+                                <span>Text Layers</span>
+                                <h2>{textLayers.length}</h2>
+                                <small>Custom captions</small>
+                            </div>
+                        </div>
+                        <div className="stat-card">
+                            <div>
+                                <span>Template</span>
+                                <h2>{frameImg ? 'Loaded' : 'Default'}</h2>
+                                <small>2x6 Layout frame</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Workspace Grid */}
+                    <div className="workspace-grid">
+                        <div className="studio-panel" style={{ padding: '25px' }}>
+                            <h3 className="section-title">Camera & Inputs</h3>
+                            <div style={{ display: 'flex', gap: '10px', marginBottom: '15px' }}>
+                                <button onClick={startLiveCamera} className="btn btn-primary" style={{ marginTop: 0 }}>Turn on Camera</button>
+                                {isCameraActive && <button onClick={stopCamera} className="btn btn-danger" style={{ marginTop: 0 }}>Turn off Camera</button>}
+                            </div>
+
+                            <video ref={videoRef} autoPlay playsInline className="video-preview" />
+                            <button onClick={captureCameraFrame} className="btn btn-primary" style={{ width: '100%' }}>
+                                Capture Snap ({photoLayers.length}/3)
+                            </button>
+
+                            <h3 className="sub-title">Import Images ({photoLayers.length}/3 selected)</h3>
+                            <input type="file" aria-label="import image" accept="image/*" multiple onChange={processFileImport} className="file-input" />
+
+                            <h3 className="sub-title">Upload Layout Template (2x6)</h3>
+                            <input type="file" aria-label="import images" accept="image/png" onChange={processFrameImport} className="file-input" />
+
+                            <button onClick={() => { setPhotoLayers([]); setTextLayers([]); setFrameImg(null); }} className="btn btn-dark">
+                                Reset Canvas Workspace
+                            </button>
                         </div>
 
-                        <div className="studio-toolbar">
-                            <div className="search-wrapper">
-                                <span>🔍</span>
+                        <div className="studio-panel" style={{ padding: '25px' }}>
+                            <h3 className="section-title">Strip Editor (2x6 Inches)</h3>
+                            <div style={{ display: 'flex', gap: '10px', marginBottom: '15px' }}>
                                 <input
                                     type="text"
-                                    placeholder="Search strips by ID or date..."
-				    aria-label="Search strips"
-                                    value={searchTerm}
-                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    placeholder="Enter custom text..."
+                                    aria-label="Custom text"
+                                    value={newText}
+                                    onChange={(e) => setNewText(e.target.value)}
+                                    className="file-input"
+                                    style={{ marginBottom: 0, flex: 1 }}
+                                />
+                                <input type="color" aria-label="Text Color" value={textColor} onChange={(e) => setTextColor(e.target.value)} style={{ width: '45px', height: '42px', cursor: 'pointer' }} />
+                                <button onClick={handleAddText} className="btn btn-secondary" style={{ marginTop: 0 }}>Add Text</button>
+                            </div>
+
+                            <div className="canvas-wrapper vertical-strip-wrapper">
+                                <canvas
+                                    ref={canvasRef}
+                                    width={CANVAS_WIDTH}
+                                    height={CANVAS_HEIGHT}
+                                    className="strip-canvas vertical-strip"
+                                    style={{ cursor: draggingItem ? 'grabbing' : 'grab' }}
+                                    onMouseDown={handleCanvasMouseDown}
+                                    onMouseMove={handleCanvasMouseMove}
+                                    onMouseUp={handleCanvasMouseUp}
+                                    onMouseLeave={handleCanvasMouseUp}
                                 />
                             </div>
+
+                            <button
+                                onClick={handleFinalizeStrip}
+                                disabled={photoLayers.length < 3 || isFinalizing}
+                                className="btn btn-success"
+                                style={{ marginTop: '20px', width: '100%' }}
+                            >
+                                {isFinalizing ? 'Finalizing & Saving...' : 'Finalize Strip & Save'}
+                            </button>
                         </div>
-
-                        {filteredProjects.length === 0 ? (
-                            <div style={{ padding: '60px', textAlign: 'center', color: '#6f5a5e' }}>
-                                <p>No finalized strips found.</p>
-                            </div>
-                        ) : (
-                            <div className="projects-grid" style={{ padding: '25px' }}>
-                                {filteredProjects.map((project) => {
-                                    const pId = project._id || project.id;
-                                    return (
-                                        <div key={pId} className="project-card" onMouseLeave={() => setOpenMenuId(null)}>
-                                            <img src={project.imageUrl} alt="Photobooth Strip" className="project-thumb" />
-                                            <div className="project-overlay">
-                                                <button
-                                                    className="three-dots-btn"
-					    	    aria-label="Project options"
-					            aria-expanded={openMenuId == pId}
-                                                    onClick={() => setOpenMenuId(openMenuId === pId ? null : pId)}
-                                                >
-                                                    •••
-                                                </button>
-                                                {openMenuId === pId && (
-                                                    <div className="project-dropdown">
-                                                        <button onClick={() => handleDownloadProject(project.imageUrl)}>Save Strip</button>
-                                                        <button onClick={() => handleEmailProject(pId)}>Email Strip</button>
-                                                        <button className="delete-option" onClick={() => handleDeleteProject(project)}>Delete</button>
-                                                    </div>
-                                                )}
-                                            </div>
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        )}
                     </div>
-                )}
+                </>
+            )}
 
-                {/* Footer */}
-                <footer className="studio-footer">
-                    <span>PhotoBooth</span>
-                    <span>Cloud Photobooth Platform</span>
-                </footer>
-            </main>
-        </div>
-    );
+            {/* TAB 2: MY PHOTOSTRIPS GALLERY */}
+            {activeTab === 'projects' && (
+                <div className="studio-panel">
+                    <div className="panel-heading">
+                        <div>
+                            <h2>Finalized Photostrips</h2>
+                            <p>Manage, download, email, or delete your saved booth strips.</p>
+                        </div>
+                        <div className="strip-count">{projects.length} Strips</div>
+                    </div>
+
+                    <div className="studio-toolbar">
+                        <div className="search-wrapper">
+                            <input
+                                type="text"
+                                placeholder="Search strips by ID or date..."
+                                aria-label="Search strips"
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                            />
+                        </div>
+                    </div>
+
+                    {filteredProjects.length === 0 ? (
+                        <div style={{ padding: '60px', textAlign: 'center', color: '#6f5a5e' }}>
+                            <p>No finalized strips found.</p>
+                        </div>
+                    ) : (
+                        <div className="projects-grid" style={{ padding: '25px' }}>
+                            {filteredProjects.map((project) => {
+                                const pId = project._id || project.id;
+                                return (
+                                    <div key={pId} className="project-card" onMouseLeave={() => setOpenMenuId(null)}>
+                                        <img src={project.imageUrl} alt="Photobooth Strip" className="project-thumb" />
+                                        <div className="project-overlay">
+                                            <button
+                                                className="three-dots-btn"
+                                                aria-label="Project options"
+                                                aria-expanded={openMenuId == pId}
+                                                onClick={() => setOpenMenuId(openMenuId === pId ? null : pId)}
+                                            >
+                                                •••
+                                            </button>
+                                            {openMenuId === pId && (
+                                                <div className="project-dropdown">
+                                                    <button onClick={() => handleDownloadProject(project.imageUrl)}>Save Strip</button>
+                                                    <button onClick={() => handleEmailProject(pId)}>Email Strip</button>
+                                                    <button className="delete-option" onClick={() => handleDeleteProject(project)}>Delete</button>
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    )}
+                </div>
+            )}
+
+            {/* Footer */}
+            <footer className="studio-footer">
+                <span>PhotoBooth</span>
+                <span>Cloud Photobooth Platform</span>
+            </footer>
+        </main>
+    </div>
+);
 }
