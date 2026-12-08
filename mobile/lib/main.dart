@@ -341,14 +341,6 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
   //step 2: code from the email + new password
   Future<void> _resetPassword() async {
-    //same rule as the website
-    if (_passwordController.text.length < 5) {
-      setState(() {
-        _errorMessage = 'Password must be at least 5 characters.';
-        _successMessage = '';
-      });
-      return;
-    }
     setState(() {
       _isLoading = true;
       _errorMessage = '';
@@ -502,9 +494,8 @@ class _StripsPageState extends State<StripsPage> {
       if (response.statusCode == 200) {
         final List data = jsonDecode(response.body);
         setState(() {
-          //newest first
-          _strips = data.reversed.toList();
-          if (_strips.isEmpty) _message = 'No strips yet. Make one!';
+          _strips = data;
+          if (_strips.isEmpty) _message = 'No strips yet.';
         });
       } else {
         setState(() {
@@ -523,10 +514,6 @@ class _StripsPageState extends State<StripsPage> {
   }
 
   Future<void> _emailStrip(String id) async {
-    //the email takes a couple seconds
-    setState(() {
-      _message = 'Sending...';
-    });
     try {
       final response = await http.post(
         Uri.parse('$apiUrl/photobooths/$id/email'),
@@ -558,7 +545,6 @@ class _StripsPageState extends State<StripsPage> {
       if (response.statusCode == 204) {
         setState(() {
           _strips.removeWhere((s) => s['_id'] == id);
-          _message = 'Strip deleted.';
         });
       } else {
         setState(() {
@@ -573,32 +559,23 @@ class _StripsPageState extends State<StripsPage> {
   }
 
   Future<void> _openStudio() async {
-    final saved = await Navigator.push(
+    await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => StudioPage(token: widget.token, userId: widget.userId),
       ),
     );
-    await _loadStrips();
-    if (saved == true && mounted) {
-      setState(() {
-        _message = 'Strip saved!';
-      });
-    }
+    //back from the studio, show the new strip
+    _loadStrips();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        //accounts made on the website have no first/last name
-        title: Text(widget.firstName.isEmpty ? 'My Gallery' : 'Welcome, ${widget.firstName} ${widget.lastName}'),
+        title: Text('Welcome, ${widget.firstName} ${widget.lastName}'),
         automaticallyImplyLeading: false,
         actions: [
-          IconButton(
-            icon: const Icon(Icons.refresh),
-            onPressed: _isLoading ? null : _loadStrips,
-          ),
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: () {
@@ -615,13 +592,12 @@ class _StripsPageState extends State<StripsPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            ElevatedButton.icon(
+            ElevatedButton(
               onPressed: _openStudio,
-              icon: const Icon(Icons.photo_camera),
-              label: const Text('Make a Strip'),
               style: ElevatedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 16),
               ),
+              child: const Text('Make a Strip'),
             ),
             const SizedBox(height: 8),
             if (_isLoading) const Center(child: CircularProgressIndicator()),
@@ -637,24 +613,17 @@ class _StripsPageState extends State<StripsPage> {
                       padding: const EdgeInsets.all(8.0),
                       child: Column(
                         children: [
-                          Image.network(
-                            strip['imageUrl'].toString(),
-                            height: 300,
-                            //old test strips were just text urls
-                            errorBuilder: (context, error, stack) => const Icon(Icons.broken_image, size: 64),
-                          ),
+                          Image.network(strip['imageUrl'].toString(), height: 300),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
-                              TextButton.icon(
+                              TextButton(
                                 onPressed: () => _emailStrip(strip['_id']),
-                                icon: const Icon(Icons.email),
-                                label: const Text('Email'),
+                                child: const Text('Email'),
                               ),
-                              TextButton.icon(
+                              TextButton(
                                 onPressed: () => _deleteStrip(strip['_id']),
-                                icon: const Icon(Icons.delete, color: Colors.red),
-                                label: const Text('Delete', style: TextStyle(color: Colors.red)),
+                                child: const Text('Delete'),
                               ),
                             ],
                           ),
@@ -693,20 +662,12 @@ class _StudioPageState extends State<StudioPage> {
   Future<void> _pickPhotos() async {
     //up to 3 photos like the website
     final picked = await _picker.pickMultiImage(limit: 3);
-    if (picked.isEmpty) return;
     setState(() {
-      _photos = picked.take(3).toList();
-      _errorMessage = '';
+      _photos = picked;
     });
   }
 
   Future<void> _saveStrip() async {
-    if (_photos.isEmpty) {
-      setState(() {
-        _errorMessage = 'Pick at least one photo first.';
-      });
-      return;
-    }
     setState(() {
       _isSaving = true;
       _errorMessage = '';
@@ -725,12 +686,6 @@ class _StudioPageState extends State<StudioPage> {
       upload.fields['upload_preset'] = uploadPreset;
       upload.files.add(http.MultipartFile.fromBytes('file', png!.buffer.asUint8List(), filename: 'strip.png'));
       final uploadResponse = await http.Response.fromStream(await upload.send());
-      if (uploadResponse.statusCode != 200) {
-        setState(() {
-          _errorMessage = 'Upload failed. Please try again.';
-        });
-        return;
-      }
       final imageUrl = jsonDecode(uploadResponse.body)['secure_url'];
 
       //then save the link to our api
@@ -747,7 +702,7 @@ class _StudioPageState extends State<StudioPage> {
       );
       if (response.statusCode == 201) {
         //back to the gallery, it reloads and shows the new strip
-        if (mounted) Navigator.pop(context, true);
+        if (mounted) Navigator.pop(context);
       } else {
         setState(() {
           _errorMessage = jsonDecode(response.body)['error'] ?? 'Failed to save strip.';
@@ -779,19 +734,16 @@ class _StudioPageState extends State<StudioPage> {
             Row(
               children: [
                 Expanded(
-                  child: OutlinedButton.icon(
+                  child: OutlinedButton(
                     onPressed: _isSaving ? null : _pickPhotos,
-                    icon: const Icon(Icons.photo_library),
-                    label: Text('Photos (${_photos.length}/3)'),
+                    child: const Text('Pick Photos'),
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: ElevatedButton(
                     onPressed: _isSaving ? null : _saveStrip,
-                    child: _isSaving
-                        ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                        : const Text('Save Strip'),
+                    child: Text(_isSaving ? 'Saving...' : 'Save Strip'),
                   ),
                 ),
               ],

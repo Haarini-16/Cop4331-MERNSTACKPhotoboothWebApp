@@ -1,339 +1,151 @@
 openapi: 3.0.3
 info:
   title: Photobooth API
-  description: COP 4331C Team 4 MERN project. Log in with POST /auth/login, then press Authorize and paste the token.
+  description: Log in with POST /auth/login, then press Authorize and paste the token.
   version: 1.0.0
 servers:
   - url: https://cop4331group4.com/api
-tags:
-  - name: auth
-  - name: users
-  - name: photobooths
-  - name: admin
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
-      bearerFormat: JWT
-  schemas:
-    User:
-      type: object
-      properties:
-        _id: { type: string }
-        username: { type: string }
-        email: { type: string }
-        firstName: { type: string }
-        lastName: { type: string }
-        role: { type: string, enum: [User, Admin] }
-        verified: { type: boolean }
-        disabled: { type: boolean }
-        createdAt: { type: string, format: date-time }
-    Photobooth:
-      type: object
-      properties:
-        _id: { type: string }
-        imageUrl: { type: string }
-        layoutDimensions: { type: string, example: 600x1800 }
-        userId: { type: string }
-        createdAt: { type: string, format: date-time }
-    Message:
-      type: object
-      properties:
-        message: { type: string }
-    Error:
-      type: object
-      properties:
-        error: { type: string }
-  parameters:
-    userId:
-      name: userId
-      in: path
-      required: true
-      schema: { type: string }
-    stripId:
-      name: id
-      in: path
-      required: true
-      schema: { type: string }
-  responses:
-    Error:
-      description: Error
-      content:
-        application/json:
-          schema: { $ref: '#/components/schemas/Error' }
-    Message:
-      description: OK
-      content:
-        application/json:
-          schema: { $ref: '#/components/schemas/Message' }
+security:
+  - bearerAuth: []
 paths:
   /ping:
     get:
-      tags: [auth]
       summary: Check the server is up
+      security: []
       responses:
-        '200': { $ref: '#/components/responses/Message' }
+        '200': { description: OK }
   /auth/login:
     post:
-      tags: [auth]
       summary: Log in and get a token
+      security: []
       requestBody:
-        required: true
         content:
           application/json:
-            schema:
-              type: object
-              required: [username, password]
-              properties:
-                username: { type: string }
-                password: { type: string }
+            example: { username: carlos, password: secret1 }
       responses:
-        '200':
-          description: Logged in
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  token: { type: string }
-                  user: { $ref: '#/components/schemas/User' }
-        '401': { $ref: '#/components/responses/Error' }
-        '403': { $ref: '#/components/responses/Error' }
+        '200': { description: OK }
   /auth/verify:
     get:
-      tags: [auth]
-      summary: Verify an email (the link in the signup email)
+      summary: Verify an email (link from the signup email)
+      security: []
       parameters:
-        - name: token
-          in: query
-          required: true
-          schema: { type: string }
+        - { name: token, in: query, required: true, schema: { type: string } }
       responses:
-        '200': { $ref: '#/components/responses/Message' }
-        '400': { $ref: '#/components/responses/Error' }
+        '200': { description: OK }
   /auth/forgot-password:
     post:
-      tags: [auth]
       summary: Email a password reset code
+      security: []
       requestBody:
-        required: true
         content:
           application/json:
-            schema:
-              type: object
-              required: [email]
-              properties:
-                email: { type: string }
+            example: { email: carlos@test.com }
       responses:
-        '200': { $ref: '#/components/responses/Message' }
-        '400': { $ref: '#/components/responses/Error' }
+        '200': { description: OK }
   /auth/reset-password:
     post:
-      tags: [auth]
       summary: Set a new password with the emailed code
+      security: []
       requestBody:
-        required: true
         content:
           application/json:
-            schema:
-              type: object
-              required: [code, password]
-              properties:
-                code: { type: string }
-                password: { type: string }
+            example: { code: '123456', password: newpass1 }
       responses:
-        '200': { $ref: '#/components/responses/Message' }
-        '400': { $ref: '#/components/responses/Error' }
+        '200': { description: OK }
   /users:
     post:
-      tags: [users]
       summary: Register (sends a verification email)
+      security: []
       requestBody:
-        required: true
         content:
           application/json:
-            schema:
-              type: object
-              required: [username, password, email]
-              properties:
-                firstName: { type: string }
-                lastName: { type: string }
-                username: { type: string }
-                email: { type: string }
-                password: { type: string, minLength: 5 }
+            example: { firstName: Carlos, lastName: O, username: carlos, email: carlos@test.com, password: secret1 }
       responses:
-        '201':
-          description: Registered
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message: { type: string }
-                  user: { $ref: '#/components/schemas/User' }
-        '400': { $ref: '#/components/responses/Error' }
-        '409': { $ref: '#/components/responses/Error' }
+        '201': { description: Created }
   /users/password:
     put:
-      tags: [users]
       summary: Change your own password
-      security: [{ bearerAuth: [] }]
       requestBody:
-        required: true
         content:
           application/json:
-            schema:
-              type: object
-              required: [newPassword]
-              properties:
-                newPassword: { type: string }
+            example: { newPassword: changed1 }
       responses:
-        '200': { $ref: '#/components/responses/Message' }
-        '401': { $ref: '#/components/responses/Error' }
+        '200': { description: OK }
   /users/{userId}:
     get:
-      tags: [users]
       summary: Get your account
-      security: [{ bearerAuth: [] }]
-      parameters: [{ $ref: '#/components/parameters/userId' }]
+      parameters:
+        - { name: userId, in: path, required: true, schema: { type: string } }
       responses:
-        '200':
-          description: The user
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/User' }
-        '403': { $ref: '#/components/responses/Error' }
+        '200': { description: OK }
   /users/{userId}/photobooths:
     get:
-      tags: [photobooths]
       summary: List your strips
-      security: [{ bearerAuth: [] }]
-      parameters: [{ $ref: '#/components/parameters/userId' }]
+      parameters:
+        - { name: userId, in: path, required: true, schema: { type: string } }
       responses:
-        '200':
-          description: Your strips
-          content:
-            application/json:
-              schema:
-                type: array
-                items: { $ref: '#/components/schemas/Photobooth' }
-        '403': { $ref: '#/components/responses/Error' }
+        '200': { description: OK }
     post:
-      tags: [photobooths]
       summary: Save a strip (imageUrl from Cloudinary)
-      security: [{ bearerAuth: [] }]
-      parameters: [{ $ref: '#/components/parameters/userId' }]
+      parameters:
+        - { name: userId, in: path, required: true, schema: { type: string } }
       requestBody:
-        required: true
         content:
           application/json:
-            schema:
-              type: object
-              required: [imageUrl]
-              properties:
-                imageUrl: { type: string }
-                layoutDimensions: { type: string, example: 600x1800 }
+            example: { imageUrl: 'https://example.com/strip.png', layoutDimensions: 600x1800 }
       responses:
-        '201':
-          description: Saved
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/Photobooth' }
-        '400': { $ref: '#/components/responses/Error' }
+        '201': { description: Created }
   /photobooths/{id}:
     delete:
-      tags: [photobooths]
       summary: Delete one of your strips
-      security: [{ bearerAuth: [] }]
-      parameters: [{ $ref: '#/components/parameters/stripId' }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
       responses:
         '204': { description: Deleted }
-        '403': { $ref: '#/components/responses/Error' }
-        '404': { $ref: '#/components/responses/Error' }
   /photobooths/{id}/email:
     post:
-      tags: [photobooths]
       summary: Email a strip to yourself
-      security: [{ bearerAuth: [] }]
-      parameters: [{ $ref: '#/components/parameters/stripId' }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
       responses:
-        '200': { $ref: '#/components/responses/Message' }
-        '403': { $ref: '#/components/responses/Error' }
-        '404': { $ref: '#/components/responses/Error' }
+        '200': { description: OK }
   /admin/users:
     get:
-      tags: [admin]
       summary: List every user (admins only)
-      security: [{ bearerAuth: [] }]
       responses:
-        '200':
-          description: All users
-          content:
-            application/json:
-              schema:
-                type: array
-                items: { $ref: '#/components/schemas/User' }
-        '403': { $ref: '#/components/responses/Error' }
+        '200': { description: OK }
     post:
-      tags: [admin]
       summary: Create another admin (admins only)
-      security: [{ bearerAuth: [] }]
       requestBody:
-        required: true
         content:
           application/json:
-            schema:
-              type: object
-              required: [username, password, email]
-              properties:
-                username: { type: string }
-                email: { type: string }
-                password: { type: string }
+            example: { username: admin2, email: admin2@test.com, password: secret1 }
       responses:
-        '201':
-          description: Admin created
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message: { type: string }
-                  user: { $ref: '#/components/schemas/User' }
-        '403': { $ref: '#/components/responses/Error' }
+        '201': { description: Created }
   /admin/users/{userId}/status:
     put:
-      tags: [admin]
       summary: Enable or disable an account (admins only)
-      security: [{ bearerAuth: [] }]
-      parameters: [{ $ref: '#/components/parameters/userId' }]
+      parameters:
+        - { name: userId, in: path, required: true, schema: { type: string } }
       requestBody:
-        required: true
         content:
           application/json:
-            schema:
-              type: object
-              required: [isActive]
-              properties:
-                isActive: { type: boolean }
+            example: { isActive: false }
       responses:
-        '200': { $ref: '#/components/responses/Message' }
-        '404': { $ref: '#/components/responses/Error' }
+        '200': { description: OK }
   /admin/users/{userId}/password:
     put:
-      tags: [admin]
       summary: Set a user's password (admins only)
-      security: [{ bearerAuth: [] }]
-      parameters: [{ $ref: '#/components/parameters/userId' }]
+      parameters:
+        - { name: userId, in: path, required: true, schema: { type: string } }
       requestBody:
-        required: true
         content:
           application/json:
-            schema:
-              type: object
-              required: [newPassword]
-              properties:
-                newPassword: { type: string }
+            example: { newPassword: fromadmin1 }
       responses:
-        '200': { $ref: '#/components/responses/Message' }
-        '404': { $ref: '#/components/responses/Error' }
+        '200': { description: OK }
